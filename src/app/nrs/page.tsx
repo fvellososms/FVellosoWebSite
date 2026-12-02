@@ -54,7 +54,7 @@ export default function NrsPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Pesquisar nas NRs... (ex: NR 18)" 
-                  className="field w-full py-3 pl-5 pr-28 text-sm text-navy shadow-xl focus:ring-brand-500"
+                  className="field w-full py-3 pl-5 pr-28 text-base sm:text-sm text-navy shadow-xl focus:ring-brand-500"
                 />
                 <button className="absolute right-1.5 btn btn-primary h-9 px-4 text-xs sm:text-sm">
                   Buscar
@@ -66,7 +66,7 @@ export default function NrsPage() {
         </div>
       </section>
 
-      <section className="bg-surface pt-10 pb-20 lg:pt-14 lg:pb-28">
+      <section className="bg-surface pt-10 pb-12 sm:pb-20 lg:pt-14 lg:pb-28">
         <div className="container-fv">
           <Reveal className="mb-8 flex flex-col sm:flex-row justify-between items-center gap-6">
             <div>
@@ -95,7 +95,7 @@ export default function NrsPage() {
                 <Link href={`/nrs/${nr.id}`} className="card group p-6 h-full transition-all hover:-translate-y-2 hover:shadow-card flex flex-col">
                   <div className="flex justify-between items-start mb-4">
                     <span className="text-2xl font-extrabold text-brand-600">NR {nr.number}</span>
-                    <span className="px-2 py-1 rounded-md bg-brand-50 text-brand-700 text-[0.65rem] font-bold uppercase tracking-widest">
+                    <span className="px-2 py-1 rounded-md bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-widest">
                       {nr.category}
                     </span>
                   </div>
@@ -148,13 +148,13 @@ export default function NrsPage() {
         </div>
       </section>
 
-      <section className="bg-white py-20 lg:py-28 border-t border-brand-100">
+      <section className="bg-white py-12 sm:py-20 lg:py-28 border-t border-brand-100">
         <div className="container-fv">
           <Reveal>
             <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 to-navy p-8 sm:p-16 text-center text-white">
               <div className="grid-pattern absolute inset-0 opacity-20" />
               <div className="relative max-w-3xl mx-auto">
-                <h2 className="text-3xl font-bold text-white text-balance sm:text-4xl">
+                <h2 className="text-2xl font-bold text-white text-balance sm:text-4xl">
                   Dúvidas sobre a aplicação de alguma dessas normas?
                 </h2>
                 <p className="text-lg text-white/80 mb-10 leading-relaxed">

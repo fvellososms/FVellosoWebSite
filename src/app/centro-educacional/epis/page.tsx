@@ -1,12 +1,13 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import Recolhivel from "@/components/Recolhivel";
 import { ArrowRightIcon, ShieldIcon, HelmetIcon, SearchCheckIcon, HeartPulseIcon } from "@/components/icons";
 
 export default function EquipamentosProtecaoPage() {
   return (
     <>
       {/* 1. HERO */}
-      <section className="relative flex min-h-[50vh] items-center overflow-hidden bg-navy-deep py-16 text-white lg:py-24">
+      <section className="relative flex items-center sm:min-h-[50vh] overflow-hidden bg-navy-deep py-10 sm:py-16 text-white lg:py-24">
         <div className="grid-pattern absolute inset-0 opacity-30" />
         <div className="container-fv relative">
           <Reveal className="mx-auto max-w-3xl text-center">
@@ -14,7 +15,7 @@ export default function EquipamentosProtecaoPage() {
             <h1 className="mt-4 text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
               Equipamentos de Proteção Individual
             </h1>
-            <p className="mt-6 text-lg leading-relaxed text-white/80">
+            <p className="mt-4 text-base sm:mt-6 sm:text-lg leading-relaxed text-white/80">
               Entenda como selecionar, utilizar e gerenciar EPIs de acordo com os riscos ocupacionais e os requisitos da NR-06.
             </p>
           </Reveal>
@@ -22,11 +23,11 @@ export default function EquipamentosProtecaoPage() {
       </section>
 
       {/* 2. INTRODUÇÃO E PRINCÍPIO CENTRAL */}
-      <section className="bg-surface py-20 lg:py-24">
+      <section className="bg-surface py-12 sm:py-20 lg:py-24">
         <div className="container-fv">
-          <div className="grid gap-12 lg:grid-cols-2 items-center">
+          <div className="grid gap-8 sm:gap-12 lg:grid-cols-2 items-center">
             <Reveal>
-              <h2 className="text-3xl font-bold text-navy mb-4">O que é EPI?</h2>
+              <h2 className="text-2xl font-bold text-navy mb-3 sm:mb-4 sm:text-3xl">O que é EPI?</h2>
               <p className="text-ink leading-relaxed mb-6">
                 O EPI é um dispositivo ou produto de uso individual destinado à proteção do trabalhador contra riscos ocupacionais que possam ameaçar sua segurança e saúde.
               </p>
@@ -36,7 +37,7 @@ export default function EquipamentosProtecaoPage() {
             </Reveal>
 
             <Reveal delay={100}>
-              <div className="rounded-3xl bg-brand-50 p-8 border border-brand-100">
+              <div className="rounded-3xl bg-brand-50 p-5 sm:p-8 border border-brand-100">
                 <div className="flex items-center gap-4 mb-4">
                   <ShieldIcon className="h-8 w-8 text-brand-600" />
                   <h3 className="text-xl font-bold text-brand-700">O EPI não é uma solução isolada</h3>
@@ -51,16 +52,16 @@ export default function EquipamentosProtecaoPage() {
       </section>
 
       {/* 3. SELEÇÃO DO EPI */}
-      <section className="bg-white py-20 lg:py-24 border-t border-brand-100">
+      <section className="bg-white py-12 sm:py-20 lg:py-24 border-t border-brand-100">
         <div className="container-fv">
-          <Reveal className="mb-12 max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl font-bold text-navy mb-4">Como selecionar o EPI adequado</h2>
+          <Reveal className="mb-8 sm:mb-12 max-w-3xl mx-auto text-center">
+            <h2 className="text-2xl font-bold text-navy mb-3 sm:mb-4 sm:text-3xl">Como selecionar o EPI adequado</h2>
             <p className="text-ink leading-relaxed">
               A escolha do EPI deve partir dos riscos identificados e avaliados na atividade, considerando também as características do trabalho e do trabalhador. Outras NRs podem estabelecer requisitos específicos.
             </p>
           </Reveal>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {[
               { title: "1. Risco", desc: "Quais perigos e riscos estão presentes na atividade?" },
               { title: "2. Atividade", desc: "O que o trabalhador realmente executa?" },
@@ -68,7 +69,7 @@ export default function EquipamentosProtecaoPage() {
               { title: "4. Trabalhador", desc: "O equipamento é adequado ao usuário (ajuste, conforto, características)?" },
               { title: "5. Compatibilidade", desc: "Os equipamentos podem ser utilizados simultaneamente sem comprometer a eficácia?" }
             ].map((item, idx) => (
-              <Reveal key={item.title} delay={idx * 50} className="card p-6 border border-brand-100 bg-surface">
+              <Reveal key={item.title} delay={idx * 50} className="card p-4 sm:p-6 border border-brand-100 bg-surface">
                 <h3 className="font-bold text-navy mb-2">{item.title}</h3>
                 <p className="text-sm text-ink">{item.desc}</p>
               </Reveal>
@@ -78,14 +79,14 @@ export default function EquipamentosProtecaoPage() {
       </section>
 
       {/* 4. PRINCIPAIS TIPOS DE EPI */}
-      <section className="bg-surface py-20 lg:py-24">
+      <section className="bg-surface py-12 sm:py-20 lg:py-24">
         <div className="container-fv">
-          <Reveal className="mb-12 max-w-3xl">
-            <h2 className="text-3xl font-bold text-navy mb-4">Proteção para diferentes riscos</h2>
+          <Reveal className="mb-8 sm:mb-12 max-w-3xl">
+            <h2 className="text-2xl font-bold text-navy mb-3 sm:mb-4 sm:text-3xl">Proteção para diferentes riscos</h2>
             <p className="text-ink leading-relaxed">Principais categorias de equipamentos de proteção individual.</p>
           </Reveal>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
             {[
               { title: "Cabeça", desc: "Capacetes e capuzes contra impactos, agentes térmicos ou químicos.", icon: HelmetIcon },
               { title: "Olhos e Face", desc: "Óculos e protetores faciais contra partículas e radiação.", icon: ShieldIcon },
@@ -96,7 +97,7 @@ export default function EquipamentosProtecaoPage() {
               { title: "Tronco", desc: "Vestimentas de segurança para proteção do corpo inteiro.", icon: ShieldIcon },
               { title: "Quedas", desc: "Cinturões de segurança e talabartes para trabalho em altura.", icon: SearchCheckIcon }
             ].map((epi, idx) => (
-              <Reveal key={epi.title} delay={idx * 50} className="card p-6 bg-white hover:-translate-y-2 transition-all shadow-card">
+              <Reveal key={epi.title} delay={idx * 50} className="card p-4 sm:p-6 bg-white hover:-translate-y-2 transition-all shadow-card">
                 <epi.icon className="h-6 w-6 text-brand-600 mb-4" />
                 <h3 className="font-bold text-navy mb-2">{epi.title}</h3>
                 <p className="text-sm text-ink">{epi.desc}</p>
@@ -107,11 +108,12 @@ export default function EquipamentosProtecaoPage() {
       </section>
 
       {/* 5. CERTIFICADO DE APROVAÇÃO E CONSERVAÇÃO (Agrupados para escaneabilidade) */}
-      <section className="bg-white py-20 lg:py-24 border-t border-brand-100">
+      <section className="bg-white py-12 sm:py-20 lg:py-24 border-t border-brand-100">
         <div className="container-fv">
-          <div className="grid gap-12 lg:grid-cols-2">
+          <Recolhivel fundo="from-white">
+          <div className="grid gap-8 sm:gap-12 lg:grid-cols-2">
             <Reveal>
-              <h2 className="text-3xl font-bold text-navy mb-4">Certificado de Aprovação (CA)</h2>
+              <h2 className="text-2xl font-bold text-navy mb-3 sm:mb-4 sm:text-3xl">Certificado de Aprovação (CA)</h2>
               <p className="text-ink leading-relaxed mb-4">
                 O CA identifica a aprovação do EPI pelo órgão nacional competente em SST e é requisito para sua comercialização e utilização. Antes da aquisição, verifique se o CA é válido e se corresponde à proteção necessária.
               </p>
@@ -125,7 +127,7 @@ export default function EquipamentosProtecaoPage() {
             </Reveal>
 
             <Reveal delay={100}>
-              <h2 className="text-3xl font-bold text-navy mb-4">Conservar, inspecionar e substituir</h2>
+              <h2 className="text-2xl font-bold text-navy mb-3 sm:mb-4 sm:text-3xl">Conservar, inspecionar e substituir</h2>
               <p className="text-ink leading-relaxed mb-4">
                 O EPI deve ser mantido em condições adequadas de conservação e funcionamento. Equipamentos danificados, extraviados ou que deixem de oferecer a proteção necessária devem ser avaliados e substituídos.
               </p>
@@ -137,15 +139,17 @@ export default function EquipamentosProtecaoPage() {
               </ul>
             </Reveal>
           </div>
+          </Recolhivel>
         </div>
       </section>
 
       {/* 6. USO CORRETO E TREINAMENTO */}
-      <section className="bg-surface py-20 lg:py-24">
+      <section className="bg-surface py-12 sm:py-20 lg:py-24">
         <div className="container-fv">
-          <div className="grid gap-12 lg:grid-cols-2">
+          <Recolhivel fundo="from-surface">
+          <div className="grid gap-8 sm:gap-12 lg:grid-cols-2">
             <Reveal>
-              <h2 className="text-3xl font-bold text-navy mb-4">Usar corretamente também é proteger</h2>
+              <h2 className="text-2xl font-bold text-navy mb-3 sm:mb-4 sm:text-3xl">Usar corretamente também é proteger</h2>
               <p className="text-ink leading-relaxed mb-6">A eficácia do equipamento depende diretamente do comportamento de quem o utiliza.</p>
               <ul className="text-ink space-y-3">
                 <li>• Utilizar o EPI exclusivamente para a finalidade indicada.</li>
@@ -158,7 +162,7 @@ export default function EquipamentosProtecaoPage() {
             </Reveal>
 
             <Reveal delay={100}>
-              <h2 className="text-3xl font-bold text-navy mb-4">Antes de usar, é preciso saber usar</h2>
+              <h2 className="text-2xl font-bold text-navy mb-3 sm:mb-4 sm:text-3xl">Antes de usar, é preciso saber usar</h2>
               <p className="text-ink leading-relaxed mb-6">
                 A organização deve orientar e, quando aplicável, realizar treinamento para que o trabalhador conheça o risco protegido, o funcionamento, as limitações, o ajuste, o uso, a retirada, a higienização, a guarda e os critérios de substituição.
               </p>
@@ -168,20 +172,22 @@ export default function EquipamentosProtecaoPage() {
               </div>
             </Reveal>
           </div>
+          </Recolhivel>
         </div>
       </section>
 
       {/* 7. RESPONSABILIDADES */}
-      <section className="bg-white py-20 lg:py-24 border-t border-brand-100">
+      <section className="bg-white py-12 sm:py-20 lg:py-24 border-t border-brand-100">
         <div className="container-fv">
-          <Reveal className="mb-12 max-w-2xl mx-auto text-center">
-            <h2 className="text-3xl font-bold text-navy mb-4">Responsabilidades</h2>
+          <Reveal className="mb-8 sm:mb-12 max-w-2xl mx-auto text-center">
+            <h2 className="text-2xl font-bold text-navy mb-3 sm:mb-4 sm:text-3xl">Responsabilidades</h2>
             <p className="text-ink leading-relaxed">A segurança é um esforço conjunto. Conheça as obrigações fundamentais de cada parte.</p>
           </Reveal>
 
+          <Recolhivel fundo="from-white">
           <div className="grid gap-8 md:grid-cols-2">
             <Reveal>
-              <div className="card p-8 bg-surface border border-brand-100 h-full">
+              <div className="card p-5 sm:p-8 bg-surface border border-brand-100 h-full">
                 <h3 className="text-xl font-bold text-navy mb-6 flex items-center gap-3">
                   <ShieldIcon className="h-6 w-6 text-brand-600" /> Organização (Empregador)
                 </h3>
@@ -199,7 +205,7 @@ export default function EquipamentosProtecaoPage() {
             </Reveal>
 
             <Reveal delay={100}>
-              <div className="card p-8 bg-surface border border-brand-100 h-full">
+              <div className="card p-5 sm:p-8 bg-surface border border-brand-100 h-full">
                 <h3 className="text-xl font-bold text-navy mb-6 flex items-center gap-3">
                   <HelmetIcon className="h-6 w-6 text-brand-600" /> Trabalhador
                 </h3>
@@ -213,20 +219,21 @@ export default function EquipamentosProtecaoPage() {
               </div>
             </Reveal>
           </div>
+          </Recolhivel>
         </div>
       </section>
 
       {/* 8. GESTÃO E RESUMO VISUAL */}
-      <section className="bg-surface py-20 lg:py-24">
+      <section className="bg-surface py-12 sm:py-20 lg:py-24">
         <div className="container-fv">
-          <Reveal className="mb-12 text-center max-w-3xl mx-auto">
-            <h2 className="text-3xl font-bold text-navy mb-4">Gestão de EPI em 6 passos</h2>
+          <Reveal className="mb-8 sm:mb-12 text-center max-w-3xl mx-auto">
+            <h2 className="text-2xl font-bold text-navy mb-3 sm:mb-4 sm:text-3xl">Gestão de EPI em 6 passos</h2>
             <p className="text-ink leading-relaxed">
               Do fornecimento ao acompanhamento: uma boa gestão envolve matriz de EPIs, controle de estoque, inspeções e registros físicos ou sistemas eletrônicos.
             </p>
           </Reveal>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 mb-12">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 mb-8 sm:mb-12">
             {[
               { step: "1", title: "Identifique", desc: "Os riscos da atividade." },
               { step: "2", title: "Selecione", desc: "O EPI adequado à proteção exigida." },
@@ -235,7 +242,7 @@ export default function EquipamentosProtecaoPage() {
               { step: "5", title: "Oriente", desc: "Ensine o uso, ajuste, limitações e cuidados." },
               { step: "6", title: "Acompanhe", desc: "Inspecione, conserve e substitua." }
             ].map((item, idx) => (
-              <Reveal key={item.step} delay={idx * 50} className="card p-6 bg-white border border-brand-100 relative overflow-hidden">
+              <Reveal key={item.step} delay={idx * 50} className="card p-4 sm:p-6 bg-white border border-brand-100 relative overflow-hidden">
                 <span className="absolute -right-4 -top-6 text-[100px] font-extrabold text-brand-50 opacity-50 select-none">{item.step}</span>
                 <div className="relative z-10">
                   <h3 className="text-lg font-bold text-brand-600 mb-2">{item.title}</h3>
@@ -254,16 +261,16 @@ export default function EquipamentosProtecaoPage() {
       </section>
 
       {/* 9. CTA FINAL */}
-      <section className="bg-white py-20 lg:py-28 border-t border-brand-100">
+      <section className="bg-white py-12 sm:py-20 lg:py-28 border-t border-brand-100">
         <div className="container-fv">
           <Reveal>
-            <div className="relative overflow-hidden rounded-3xl bg-navy p-8 sm:p-16 text-center text-white">
+            <div className="relative overflow-hidden rounded-3xl bg-navy p-6 sm:p-16 text-center text-white">
               <div className="grid-pattern absolute inset-0 opacity-20" />
               <div className="relative z-10 max-w-3xl mx-auto">
                 <h2 className="text-3xl font-bold sm:text-4xl mb-6">
                   Precisa de ajuda para implementar a gestão de EPIs na sua empresa?
                 </h2>
-                <p className="text-lg text-white/80 mb-10 leading-relaxed">
+                <p className="text-base sm:text-lg text-white/80 mb-6 sm:mb-10 leading-relaxed">
                   A FVelloso pode apoiar sua empresa na identificação de riscos, definição de medidas de prevenção e estruturação de processos de Segurança, Meio Ambiente e Saúde.
                 </p>
                 <div className="flex flex-col sm:flex-row justify-center gap-4">
@@ -271,7 +278,7 @@ export default function EquipamentosProtecaoPage() {
                     Solicitar Consultoria Técnica
                     <ArrowRightIcon className="h-4 w-4" />
                   </Link>
-                  <Link href="/contato" className="btn btn-ghost-light">
+                  <Link href="/#contato" className="btn btn-ghost-light">
                     Falar com Especialista
                   </Link>
                 </div>

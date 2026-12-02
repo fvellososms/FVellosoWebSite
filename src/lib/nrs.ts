@@ -36,6 +36,19 @@ export type NRDetails = {
   fonteOficial?: string;
 };
 
+// Página oficial de cada NR no gov.br (Ministério do Trabalho e Emprego).
+const GOV_BASE =
+  "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes";
+
+export function linkOficialNR(number: string): string {
+  const n = Number(number);
+  // A NR-01 usa um endereço curto; a NR-37 fica em outra seção do gov.br.
+  if (n === 1) return `${GOV_BASE}/nr-1`;
+  if (n === 37)
+    return "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/ctpp-nrs/norma-regulamentadora-no-37-nr-37";
+  return `${GOV_BASE}/norma-regulamentadora-no-${n}-nr-${n}`;
+}
+
 // Função auxiliar para gerar as imagens padronizadas do Pexels
 const getImg = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=900`;
 

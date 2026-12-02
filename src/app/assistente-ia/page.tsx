@@ -25,7 +25,7 @@ export default function AssistenteIAPage() {
         </div>
       </section>
 
-      <section className="bg-surface pt-10 pb-20 lg:pt-14 lg:pb-28">
+      <section className="bg-surface pt-10 pb-12 sm:pb-20 lg:pt-14 lg:pb-28">
         <div className="container-fv">
           <Reveal className="mx-auto max-w-4xl text-center">
             <div className="card p-12 bg-white shadow-xl flex flex-col items-center border border-brand-100">

@@ -6,7 +6,6 @@ import fabioImg from "@/assets/images/equipe/fabio.png";
 import albertoImg from "@/assets/images/equipe/alberto.png";
 import daviImg from "@/assets/images/equipe/davi.png";
 import nicoleImg from "@/assets/images/equipe/nicole.jpeg";
-import marianaImg from "@/assets/images/equipe/mariana.jpeg";
 import pedroImg from "@/assets/images/equipe/pedro.jpeg";
 import alexandreImg from "@/assets/images/equipe/alexander.jpeg";
 
@@ -61,19 +60,12 @@ const equipe: MembroEquipe[] = [
     linkedin: null,
     iniciais: "SST",
   },
-  {
-    nome: "Mariana Cyrilo",
-    cargo: "Estagiária em Administração",
-    foto: marianaImg,
-    linkedin: null,
-    iniciais: "SST",
-  },
 ];
 
 export default function EquipeSection() {
   return (
     <section
-      className="bg-white py-20 lg:py-28"
+      className="bg-white py-12 sm:py-20 lg:py-28"
       aria-labelledby="equipe-titulo"
     >
       <div className="container-fv">
@@ -86,7 +78,7 @@ export default function EquipeSection() {
 
           <h2
             id="equipe-titulo"
-            className="mt-3 text-3xl font-bold text-balance sm:text-4xl"
+            className="mt-3 text-2xl font-bold text-balance sm:text-4xl"
           >
             Nossa Equipe
           </h2>

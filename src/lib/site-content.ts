@@ -46,6 +46,13 @@ export type Testimonial = {
   text: string;
 };
 
+export type InstagramFeedItem = {
+  url: string;
+  /** Cópia local em /public/instagram: os links de imagem do Instagram expiram. */
+  image: string;
+  alt: string;
+};
+
 export type SiteContent = {
   company: {
     name: string;
@@ -75,20 +82,81 @@ export type SiteContent = {
   gallery: GalleryItem[];
   testimonials: Testimonial[];
   contact: ContactInfo;
-  instagramPosts: string[];
+  instagramPosts: InstagramFeedItem[];
+  instagramFeed: InstagramFeedItem[];
 };
 
 const img = (id: number, w = 1200, h = 800) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${h}`;
 
+// Últimas 12 publicações de @fvelloso.sms, da mais recente para a mais antiga (lista de 02/12/2026).
+// O carrossel da página inicial mostra as 5 primeiras.
+const instagramFeed: InstagramFeedItem[] = [
+  {
+    url: "https://www.instagram.com/p/DgP0-r_EdrX/",
+    image: "/instagram/DgP0-r_EdrX.jpg",
+    alt: "Dia do Técnico e do Engenheiro de Segurança do Trabalho, 27 de novembro",
+  },
+  {
+    url: "https://www.instagram.com/p/De2m3DgkSOQ/",
+    image: "/instagram/De2m3DgkSOQ.jpg",
+    alt: "Pit Stop de Segurança 2026",
+  },
+  {
+    url: "https://www.instagram.com/p/DeJvGVIR_Bo/",
+    image: "/instagram/DeJvGVIR_Bo.jpg",
+    alt: "Campanha Outubro Rosa",
+  },
+  {
+    url: "https://www.instagram.com/p/Dd7HJMyj_sc/",
+    image: "/instagram/Dd7HJMyj_sc.jpg",
+    alt: "Dia de palestra na Fábrica Carioca de Catalisadores",
+  },
+  {
+    url: "https://www.instagram.com/p/DdExRpIkele/",
+    image: "/instagram/DdExRpIkele.jpg",
+    alt: "Gestão de EPI conforme a NR 06 atualizada",
+  },
+  {
+    url: "https://www.instagram.com/p/Dc13UUKke1h/",
+    image: "/instagram/Dc13UUKke1h.jpg",
+    alt: "Setembro Amarelo: sinais de atenção",
+  },
+  {
+    url: "https://www.instagram.com/reel/Db3A_78R2hd/",
+    image: "/instagram/Db3A_78R2hd.jpg",
+    alt: "Vídeo com Alberto Martins, técnico de segurança",
+  },
+  {
+    url: "https://www.instagram.com/p/Dbngn7lxxIb/",
+    image: "/instagram/Dbngn7lxxIb.jpg",
+    alt: "Agosto Lilás: combate à violência contra a mulher",
+  },
+  {
+    url: "https://www.instagram.com/reel/DbdWvCBRUsW/",
+    image: "/instagram/DbdWvCBRUsW.jpg",
+    alt: "Vídeo com Fábio Velloso, engenheiro de segurança",
+  },
+  {
+    url: "https://www.instagram.com/reel/Da0sIoZx1z5/",
+    image: "/instagram/Da0sIoZx1z5.jpg",
+    alt: "Vídeo sobre treinamentos de NR 06, NR 12, NR 18 e NR 35",
+  },
+  {
+    url: "https://www.instagram.com/p/DaoRaFAD8_E/",
+    image: "/instagram/DaoRaFAD8_E.jpg",
+    alt: "Equipe reunida",
+  },
+  {
+    url: "https://www.instagram.com/p/DanUlC0kexA/",
+    image: "/instagram/DanUlC0kexA.jpg",
+    alt: "Julho Amarelo e Verde: hepatites virais e tumores de cabeça e pescoço",
+  },
+];
+
 export const defaultContent: SiteContent = {
-  instagramPosts: [
-    "https://www.instagram.com/p/Dc13UUKke1h/",
-    "https://www.instagram.com/reel/Db3A_78R2hd/",
-    "https://www.instagram.com/reel/DbdWvCBRUsW/",
-    "https://www.instagram.com/p/DaoRaFAD8_E/",
-    "https://www.instagram.com/reel/Da0sIoZx1z5/",
-  ],
+  instagramPosts: instagramFeed.slice(0, 5),
+  instagramFeed,
   company: {
     name: "FVelloso",
     tagline: "Consultoria em SMS",
@@ -294,6 +362,7 @@ export const serviceOptions = [
   "Guia Completo de Segurança",
   "PGR, PCMSO & LTCAT",
   "Plano de Atendimento a Emergências (PAE)",
+  "Saúde Mental no Trabalho",
   "Soluções Tecnológicas",
   "Treinamentos NR 06 / 08 / 18",
   "Outro assunto",

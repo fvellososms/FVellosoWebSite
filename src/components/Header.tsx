@@ -33,6 +33,7 @@ const navItems: NavItem[] = [
       { label: "Guia Completo de Segurança", href: "/servicos#guia-seguranca" },
       { label: "PGR, PCMSO & LTCAT", href: "/servicos#pgr-pcmso" },
       { label: "Plano de Atendimento a Emergências (PAE)", href: "/servicos#pae" },
+      { label: "Saúde Mental no Trabalho", href: "/saude-mental" },
       { label: "Soluções Tecnológicas", href: "/servicos#solucoes-tecnologicas" },
       { label: "Treinamentos NR", href: "/servicos#treinamentos-nr" },
     ]
@@ -195,8 +196,10 @@ export default function Header({ contact }: { contact: ContactInfo }) {
 
       {/* Menu mobile */}
       <div
-        className={`overflow-hidden border-b border-brand-100 bg-white transition-[max-height,opacity] duration-300 md:hidden ${
-          open ? "max-h-[700px] opacity-100" : "max-h-0 opacity-0"
+        className={`border-b border-brand-100 bg-white transition-[max-height,opacity] duration-300 md:hidden ${
+          open
+            ? "max-h-[calc(100dvh-72px)] overflow-y-auto opacity-100"
+            : "max-h-0 overflow-hidden opacity-0"
         }`}
       >
         <nav className="container-fv flex flex-col gap-1 py-4" aria-label="Menu mobile">
@@ -237,7 +240,7 @@ export default function Header({ contact }: { contact: ContactInfo }) {
               {item.dropdown && (
                 <div
                   className={`flex flex-col overflow-hidden transition-[max-height,opacity] duration-300 ${
-                    isSubmenuOpen ? "max-h-[450px] opacity-100 mt-1 mb-2 ml-4 border-l-2 border-brand-100 pl-2" : "max-h-0 opacity-0"
+                    isSubmenuOpen ? "max-h-[560px] opacity-100 mt-1 mb-2 ml-4 border-l-2 border-brand-100 pl-2" : "max-h-0 opacity-0"
                   }`}
                 >
                   {item.dropdown.map((drop) => (

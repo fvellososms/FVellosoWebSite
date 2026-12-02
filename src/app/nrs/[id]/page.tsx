@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRightIcon, ShieldIcon, ClockIcon, HourglassIcon } from "@/components/icons";
-import { nrsDatabase, nrsWithServices } from "@/lib/nrs";
+import { linkOficialNR, nrsDatabase, nrsWithServices } from "@/lib/nrs";
 import Reveal from "@/components/Reveal";
 
 // Tipagem para os parâmetros da URL no Next.js
@@ -48,6 +48,14 @@ export default async function NRDetailPage({ params }: Props) {
             </h1>
             <div className="flex flex-wrap items-center gap-3 mt-5">
 
+              <a
+                href={linkOficialNR(nr.number)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg bg-white px-3.5 py-1.5 text-xs font-bold text-navy transition hover:bg-brand-50 sm:text-sm"
+              >
+                Texto oficial no gov.br ↗
+              </a>
               {nr.ultimaAtualizacao && (
                 <div className="inline-flex items-center gap-2 rounded-lg bg-white/10 backdrop-blur-md px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white border border-white/20">
                   <span>Atualizada em {nr.ultimaAtualizacao}</span>

@@ -41,12 +41,12 @@ export default function ContactSection({ contact }: { contact: ContactInfo }) {
   return (
     <section
       id="contato"
-      className="scroll-mt-36 bg-gradient-to-b from-white to-surface py-20 lg:py-28"
+      className="scroll-mt-36 bg-gradient-to-b from-white to-surface py-12 sm:py-20 lg:py-28"
     >
       <div className="container-fv">
         <Reveal className="mx-auto max-w-2xl text-center">
           <span className="eyebrow">Fale conosco</span>
-          <h2 className="mt-3 text-3xl font-bold text-balance sm:text-4xl">
+          <h2 className="mt-3 text-2xl font-bold text-balance sm:text-4xl">
             Vamos conversar sobre a segurança da sua operação
           </h2>
           <p className="mt-4 text-base leading-relaxed">

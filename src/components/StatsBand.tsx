@@ -27,17 +27,17 @@ export default function StatsBand({ stats }: { stats: StatItem[] }) {
   }, []);
 
   return (
-    <div ref={ref} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div ref={ref} className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
       {stats.map((stat, index) => (
         <div
           key={stat.label}
-          className="relative rounded-2xl border border-white/12 bg-white/[0.06] p-6 text-center backdrop-blur-sm"
+          className="relative rounded-2xl border border-white/12 bg-white/[0.06] p-4 sm:p-6 text-center backdrop-blur-sm"
         >
-          <p className="font-[family-name:var(--font-display)] text-4xl font-extrabold text-white sm:text-[2.75rem]">
+          <p className="font-[family-name:var(--font-display)] text-3xl font-extrabold text-white sm:text-[2.75rem]">
             <Counter target={stat.value} run={run} delay={index * 120} />
             <span className="text-brand-300">{stat.suffix}</span>
           </p>
-          <p className="mt-2 text-sm font-medium uppercase tracking-[0.12em] text-white/70">
+          <p className="mt-1.5 text-[0.75rem] leading-snug sm:mt-2 sm:text-sm font-medium uppercase tracking-[0.08em] sm:tracking-[0.12em] text-white/70">
             {stat.label}
           </p>
         </div>

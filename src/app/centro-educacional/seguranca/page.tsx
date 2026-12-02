@@ -121,7 +121,7 @@ export default function SegurancaDoTrabalhoPage() {
         </div>
       </section>
 
-      <section className="bg-white pt-10 pb-20 lg:pt-14 lg:pb-24">
+      <section className="bg-white pt-10 pb-12 sm:pb-20 lg:pt-14 lg:pb-24">
         <div className="container-fv">
           <Reveal className="mb-14 text-center max-w-2xl mx-auto">
             <span className="eyebrow">O que o guia cobre</span>
@@ -146,7 +146,7 @@ export default function SegurancaDoTrabalhoPage() {
         </div>
       </section>
 
-      <section className="bg-surface py-20 lg:py-28">
+      <section className="bg-surface py-12 sm:py-20 lg:py-28">
         <div className="container-fv">
           <Reveal className="mb-16 text-center max-w-2xl mx-auto">
             <span className="eyebrow">Materiais para você</span>
@@ -191,7 +191,7 @@ export default function SegurancaDoTrabalhoPage() {
         </div>
       </section>
 
-      <section className="bg-white py-20 lg:py-28 border-t border-brand-100">
+      <section className="bg-white py-12 sm:py-20 lg:py-28 border-t border-brand-100">
         <div className="container-fv">
           <Reveal>
             <div className="relative overflow-hidden rounded-3xl bg-navy p-8 sm:p-16 text-center text-white">

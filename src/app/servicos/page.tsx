@@ -1,6 +1,7 @@
 import { getSiteContent } from "@/lib/content";
 import Reveal from "@/components/Reveal";
-import ServicesExplorer from "@/components/ServicesExplorer";
+import ServicesExplorer, { type ExplorerService } from "@/components/ServicesExplorer";
+import { imagens, opcaoOrcamento } from "@/lib/saude-mental";
 
 export const metadata = {
   title: "Serviços | FVelloso",
@@ -66,7 +67,29 @@ export default async function ServicosPage() {
         "Dashboard de monitoramento de tarefas",
       ],
     },
+    {
+      slug: "saude-mental",
+      title: opcaoOrcamento,
+      short: "Acolhimento, parceiros especializados e planos para funcionários e empresas.",
+      image: imagens.acolhimento.src,
+      imageAlt: imagens.acolhimento.alt,
+      description: "Apoio à saúde mental de quem trabalha, com agentes internos, encaminhamento para parceiros e acompanhamento coletivo para empresas.",
+      bullets: [
+        "Acolhimento com agentes internos",
+        "Encaminhamento para parceiros especializados",
+        "Acompanhamento para empresas a partir de 10 funcionários",
+      ],
+    },
   ];
+
+  // Serviços com página própria: os botões do card levam a ela, e não ao orçamento e ao popup
+  const servicePages: Record<string, ExplorerService["page"]> = {
+    "saude-mental": {
+      href: "/saude-mental",
+      plansHref: "/saude-mental/planos",
+      badge: "Novo",
+    },
+  };
 
   // Mapeamento dos slugs para as opções de serviço correspondentes no formulário de orçamento
   const serviceOptionMap: Record<string, string> = {
@@ -146,11 +169,12 @@ export default async function ServicosPage() {
     about: serviceDetails[service.slug]?.about ?? service.description,
     audience: serviceDetails[service.slug]?.audience ?? "",
     quoteOption: serviceOptionMap[service.slug] ?? service.title,
+    page: servicePages[service.slug],
   }));
 
   return (
     <>
-      <section className="relative overflow-hidden bg-navy-deep py-14 text-white lg:py-20">
+      <section className="relative overflow-hidden bg-navy-deep py-10 sm:py-14 text-white lg:py-20">
         <div className="grid-pattern absolute inset-0 opacity-30" />
         <div className="container-fv relative w-full">
           <Reveal className="mx-auto max-w-3xl text-center">
@@ -165,7 +189,7 @@ export default async function ServicosPage() {
         </div>
       </section>
 
-      <section className="bg-surface pt-10 pb-20 lg:pt-14 lg:pb-28">
+      <section className="bg-surface pt-10 pb-12 sm:pb-20 lg:pt-14 lg:pb-28">
         <div className="container-fv">
           <ServicesExplorer services={allServices} />
         </div>
