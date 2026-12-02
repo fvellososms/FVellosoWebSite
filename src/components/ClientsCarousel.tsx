@@ -1,24 +1,28 @@
 import { useMemo } from "react";
 import Image from "next/image";
 
-import imgNorr from "@/assets/images/NorrEnergia.jpeg";
-import imgRioSul from "@/assets/images/riosul.jpeg";
-import imgTD from "@/assets/images/TD-SUSTENTAVEL-ASSINATURA-HORIZONTAL-COLORIDA-E-BRANCA-min-300x100.webp";
-import imgMultiplan from "@/assets/images/multiplan-logo.png";
-import imgIvi from "@/assets/images/ivienergia.png";
-import imgEnergea from "@/assets/images/energea.png";
-import imgEspectro from "@/assets/images/images.png";
-import imgSum from "@/assets/images/Design-sem-nome-2024-10-30T155930.358.webp";
+import imgNorr from "@/assets/images/clientes/norr.png";
+import imgRioSul from "@/assets/images/clientes/riosul.png";
+import imgTD from "@/assets/images/clientes/td-vertical.png";
+import imgMultiplan from "@/assets/images/clientes/multiplan.png";
+import imgIvi from "@/assets/images/clientes/ivi.png";
+import imgEnergea from "@/assets/images/clientes/energea.png";
+import imgVantar from "@/assets/images/clientes/vantar.png";
+import imgPetmax from "@/assets/images/petmax-logo-fundo-escuro.svg";
+import imgCtv from "@/assets/images/clientes/ctv.png";
+import imgEcoo from "@/assets/images/clientes/ecoo.png";
 
 const CLIENTES = [
   { nome: "NORR Energia", sigla: "NE", imagem: imgNorr },
   { nome: "Rio Sul Shopping Carioca", sigla: "RS", imagem: imgRioSul },
   { nome: "T&D Sustentável", sigla: "T&D", imagem: imgTD },
-  { nome: "Espectro Engenharia", sigla: "EE", imagem: imgEspectro },
-  { nome: "SUM Engenharia", sigla: "SE", imagem: imgSum },
   { nome: "Multiplan", sigla: "MP", imagem: imgMultiplan },
   { nome: "IVI Energia", sigla: "IVI", imagem: imgIvi },
   { nome: "Energea", sigla: "EA", imagem: imgEnergea },
+  { nome: "Vantar Engenharia e Planejamento", sigla: "VT", imagem: imgVantar },
+  { nome: "PetMax", sigla: "PM", imagem: imgPetmax },
+  { nome: "Grupo CTV", sigla: "CTV", imagem: imgCtv },
+  { nome: "Ecoo Soluqtion", sigla: "ES", imagem: imgEcoo },
 ];
 
 export default function ClientesCarousel() {

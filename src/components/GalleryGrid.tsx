@@ -53,7 +53,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
             </span>
             <span className="absolute inset-0 bg-gradient-to-t from-navy-deep/85 via-navy-deep/10 to-transparent opacity-90" />
             <span className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-1 p-3 text-left sm:p-4">
-              <span className="rounded-full bg-brand-500/90 px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-widest text-white">
+              <span className="rounded-full bg-brand-500/90 px-2.5 py-1 text-xs font-bold uppercase tracking-widest text-white">
                 {item.tag}
               </span>
               <span className="text-sm font-semibold text-white drop-shadow">

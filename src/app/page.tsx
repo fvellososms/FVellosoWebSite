@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import ContactSection from "@/components/ContactSection";
-import InstagramEmbed from "@/components/InstagramEmbed";
 import InstagramCarousel from "@/components/InstagramCarousel";
 import Reveal from "@/components/Reveal";
 import StatsBand from "@/components/StatsBand";
-import logoFvelloso from "@/assets/images/FVelloso Vertical Branco.png";
+import logoFvelloso from "@/assets/images/fvellosologosemtitulo.png";
 import {
   ArrowRightIcon,
   CheckIcon,
@@ -17,7 +16,22 @@ import { getSiteContent } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
-const smsPillars = [
+const LINKEDIN_EMPRESA = "https://www.linkedin.com/company/fvellososms/";
+
+type PillarItem = {
+  label: string;
+  slug?: string;
+  /** Destino fora de /servicos. Sem ele, o link usa `/servicos#slug`. */
+  href?: string;
+  novo?: boolean;
+};
+
+const smsPillars: {
+  title: string;
+  icon: typeof ShieldIcon;
+  text: string;
+  items: PillarItem[];
+}[] = [
   {
     title: "Segurança",
     icon: ShieldIcon,
@@ -47,13 +61,14 @@ const smsPillars = [
       { label: "PGR — Gerenciamento de Riscos", slug: "pgr-pcmso" },
       { label: "PCMSO e ASOs", slug: "pgr-pcmso" },
       { label: "LTCAT e Laudos de Insalubridade", slug: "pgr-pcmso" },
+      { label: "Atenção à Saúde Mental", href: "/saude-mental", novo: true },
     ],
   },
 ];
 
 export default async function HomePage() {
   const content = await getSiteContent();
-  const { hero, about, stats, contact, instagramPosts } =
+  const { hero, about, stats, contact, instagramPosts, instagramFeed } =
     content;
 
   return (
@@ -71,7 +86,7 @@ export default async function HomePage() {
         <div className="absolute inset-0 bg-navy-deep/88" />
         <div className="grid-pattern absolute inset-0 opacity-50" />
 
-        <div className="container-fv relative grid items-center gap-12 py-20 lg:grid-cols-[1.08fr_0.92fr] lg:py-28">
+        <div className="container-fv relative grid items-center gap-12 py-12 sm:py-20 lg:grid-cols-[1.08fr_0.92fr] lg:py-28">
           <div>
             <Reveal delay={80}>
               <h1 className="font-[family-name:var(--font-display)] text-4xl font-extrabold leading-[1.08] text-white text-balance sm:text-5xl lg:text-[3.4rem]">
@@ -153,13 +168,13 @@ export default async function HomePage() {
       </section>
 
       {/* SEÇÃO 2 — SOBRE A EMPRESA + PERFIL & PUBLICAÇÃO DO INSTAGRAM */}
-      <section className="bg-surface py-20 lg:py-28">
-        <div className="container-fv grid items-start gap-10 lg:grid-cols-12">
+      <section className="bg-surface py-12 sm:py-20 lg:py-28">
+        <div className="container-fv grid items-start gap-6 sm:gap-10 lg:grid-cols-12">
           {/* Apresentação + Card de Perfil do Instagram */}
-          <Reveal className="flex flex-col gap-6 lg:col-span-6">
+          <Reveal className="flex flex-col gap-4 sm:gap-6 lg:col-span-6">
             <div>
               <span className="eyebrow">Acompanhe nosso trabalho</span>
-              <h2 className="mt-3 text-3xl font-bold text-balance sm:text-4xl">
+              <h2 className="mt-3 text-2xl font-bold text-balance sm:text-4xl">
                 {about.title}
               </h2>
               <p className="mt-5 text-base font-medium leading-relaxed text-ink-strong">
@@ -171,15 +186,15 @@ export default async function HomePage() {
             </div>
 
             {/* Card oficial do Perfil do Instagram */}
-            <div className="card overflow-hidden border border-brand-100 bg-white p-6 shadow-soft">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="card overflow-hidden border border-brand-100 bg-white p-4 shadow-soft sm:p-6">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
                 <div className="flex items-center gap-3.5">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] p-0.5">
-                    <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-navy">
+                  <div className="flex h-12 w-12 shrink-0 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] p-0.5">
+                    <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white">
                       <Image
                         src={logoFvelloso}
                         alt="Logo FVelloso"
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-contain p-1"
                       />
                     </div>
                   </div>
@@ -191,7 +206,7 @@ export default async function HomePage() {
                       className="flex flex-wrap items-center gap-1.5 font-bold text-navy hover:text-brand-600"
                     >
                       @fvelloso.sms
-                      <span className="inline-block rounded-full bg-brand-50 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-brand-600">
+                      <span className="inline-block rounded-full bg-brand-50 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-brand-600">
                         Perfil Oficial
                       </span>
                     </a>
@@ -205,34 +220,82 @@ export default async function HomePage() {
                   href="https://www.instagram.com/fvelloso.sms/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center h-10 gap-1.5 rounded-full bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] px-4 text-xs font-bold text-white shadow-sm transition hover:opacity-95"
+                  className="inline-flex shrink-0 items-center justify-center h-11 gap-1.5 rounded-full bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] px-4 text-xs font-bold text-white shadow-sm transition hover:opacity-95"
                 >
                   Seguir no Instagram
                   <ArrowRightIcon className="h-3.5 w-3.5" />
                 </a>
               </div>
 
-              <p className="mt-4 text-xs leading-relaxed text-ink">
+              <p className="mt-4 hidden text-xs leading-relaxed text-ink sm:block">
                 Consultoria em Segurança, Meio Ambiente e Saúde · Treinamentos NR
                 06, NR 12 e NR 18 · PGR &amp; PCMSO · Fiscalização em obras e
                 indústrias.
+              </p>
+            </div>
+
+            {/* Card do Perfil do LinkedIn */}
+            <div className="card overflow-hidden border border-brand-100 bg-white p-4 shadow-soft sm:p-6">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-12 w-12 shrink-0 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#0A66C2] p-0.5">
+                    <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white">
+                      <Image
+                        src={logoFvelloso}
+                        alt="Logo FVelloso"
+                        className="h-full w-full object-contain p-1"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <a
+                      href={LINKEDIN_EMPRESA}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex flex-wrap items-center gap-1.5 font-bold text-navy hover:text-brand-600"
+                    >
+                      FVelloso
+                      <span className="inline-block rounded-full bg-brand-50 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-brand-600">
+                        Página Oficial
+                      </span>
+                    </a>
+                    <p className="text-xs text-ink/80">
+                      LinkedIn · Consultoria em SMS
+                    </p>
+                  </div>
+                </div>
+
+                <a
+                  href={LINKEDIN_EMPRESA}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center justify-center h-11 gap-1.5 rounded-full bg-[#0A66C2] px-4 text-xs font-bold text-white shadow-sm transition hover:bg-[#004182]"
+                >
+                  Seguir no LinkedIn
+                  <ArrowRightIcon className="h-3.5 w-3.5" />
+                </a>
+              </div>
+
+              <p className="mt-4 hidden text-xs leading-relaxed text-ink sm:block">
+                Novidades, projetos e conteúdos técnicos sobre Segurança, Meio
+                Ambiente e Saúde no Trabalho.
               </p>
             </div>
           </Reveal>
 
           {/* Caixa de Publicação do Instagram Embedada em Carrossel */}
           <Reveal delay={120} className="lg:col-span-6">
-            <InstagramCarousel posts={instagramPosts || []} />
+            <InstagramCarousel posts={instagramPosts} feed={instagramFeed} />
           </Reveal>
         </div>
       </section>
 
       {/* SERVIÇOS */}
-      <section id="solucoes" className="scroll-mt-28 bg-white py-20 lg:py-28">
+      <section id="solucoes" className="scroll-mt-28 bg-white py-12 sm:py-20 lg:py-28">
         <div className="container-fv">
           <Reveal className="mx-auto max-w-2xl text-center">
             <span className="eyebrow">Nossas soluções</span>
-            <h2 className="mt-3 text-3xl font-bold text-balance sm:text-4xl">
+            <h2 className="mt-3 text-2xl font-bold text-balance sm:text-4xl">
               Serviços completos de Segurança, Meio Ambiente e Saúde
             </h2>
             <p className="mt-4 text-base leading-relaxed">
@@ -262,10 +325,17 @@ export default async function HomePage() {
                     {pillar.items.map((item) => (
                       <li key={item.label}>
                         <Link
-                          href={`/servicos#${item.slug}`}
+                          href={item.href ?? `/servicos#${item.slug}`}
                           className="group flex items-center justify-between gap-3 rounded-lg py-2 text-sm font-semibold text-navy transition hover:text-brand-600"
                         >
-                          {item.label}
+                          <span className="flex flex-wrap items-center gap-2">
+                            {item.label}
+                            {item.novo && (
+                              <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-brand-600">
+                                Novo
+                              </span>
+                            )}
+                          </span>
                           <ArrowRightIcon className="h-4 w-4 shrink-0 text-brand-500 transition group-hover:translate-x-1" />
                         </Link>
                       </li>
@@ -286,7 +356,7 @@ export default async function HomePage() {
       </section>
 
       {/* NÚMEROS */}
-      <section className="relative overflow-hidden bg-navy py-16 lg:py-20">
+      <section className="relative overflow-hidden bg-navy py-10 sm:py-16 lg:py-20">
         <div className="grid-pattern absolute inset-0 opacity-60" />
         <div className="absolute -right-20 bottom-0 h-64 w-64 rounded-full bg-brand-500/25 blur-3xl" />
         <div className="container-fv relative">
@@ -294,7 +364,7 @@ export default async function HomePage() {
             <span className="text-xs font-bold uppercase tracking-[0.18em] text-brand-300">
               Credibilidade
             </span>
-            <h2 className="mt-3 text-3xl font-bold text-white text-balance sm:text-4xl">
+            <h2 className="mt-3 text-2xl font-bold text-white text-balance sm:text-4xl">
               Números que traduzem 25 anos de estrada
             </h2>
           </Reveal>

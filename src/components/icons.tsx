@@ -260,4 +260,5 @@ export const serviceIcons: Record<
   // Exceções com ícone próprio
   "guia-seguranca": BookIcon,
   "pae": AlertTriangleIcon,
+  "saude-mental": HeartPulseIcon,
 };

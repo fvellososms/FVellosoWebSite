@@ -18,5 +18,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.9,
     },
+    ...[
+      "/servicos",
+      "/saude-mental",
+      "/saude-mental/planos",
+      "/nrs",
+      "/centro-educacional",
+      "/centro-educacional/seguranca",
+      "/centro-educacional/saude",
+      "/centro-educacional/prevencao",
+      "/centro-educacional/riscos",
+      "/centro-educacional/epis",
+      "/centro-educacional/gestao",
+      "/centro-educacional/legislacao",
+    ].map((path) => ({
+      url: `${base}${path}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
   ];
 }

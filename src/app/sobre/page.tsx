@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import Recolhivel from "@/components/Recolhivel";
 import {
   ArrowRightIcon,
   CertificateIcon,
@@ -114,11 +115,11 @@ export default async function SobrePage() {
       </section>
 
       {/* História */}
-      <section className="bg-surface pt-6 pb-20 lg:pt-8 lg:pb-28">
-        <div className="container-fv grid gap-12 lg:grid-cols-2 lg:items-start">
+      <section className="bg-surface pt-6 pb-12 sm:pb-20 lg:pt-8 lg:pb-28">
+        <div className="container-fv grid gap-8 sm:gap-12 lg:grid-cols-2 lg:items-start">
           <Reveal>
             <span className="eyebrow">Nossa história</span>
-            <h2 className="mt-3 text-3xl font-bold text-balance sm:text-4xl">
+            <h2 className="mt-3 text-2xl font-bold text-balance sm:text-4xl">
               {about.title}
             </h2>
             {about.paragraphs.map((paragraph) => (
@@ -134,12 +135,13 @@ export default async function SobrePage() {
                 width={1200}
                 height={900}
                 sizes="(max-width: 1024px) 100vw, 45vw"
-                className="h-full w-full object-cover"
+                className="aspect-[16/9] h-full w-full object-cover sm:aspect-auto"
               />
             </div>
           </Reveal>
 
           <Reveal delay={120}>
+            <Recolhivel fundo="from-surface" altura="max-h-[26rem]" rotulo="Ver toda a história">
             <ol className="relative space-y-7 border-l-2 border-brand-100 pl-7">
               {timeline.map((item) => (
                 <li key={item.year} className="relative">
@@ -154,6 +156,7 @@ export default async function SobrePage() {
                 </li>
               ))}
             </ol>
+            </Recolhivel>
           </Reveal>
         </div>
       </section>
@@ -162,19 +165,19 @@ export default async function SobrePage() {
       <ClientsCarousel />
 
       {/* Missão, visão e valores */}
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-white py-12 sm:py-20 lg:py-28">
         <div className="container-fv">
           <Reveal className="mx-auto max-w-2xl text-center">
             <span className="eyebrow">Nosso norte</span>
-            <h2 className="mt-3 text-3xl font-bold text-balance sm:text-4xl">
+            <h2 className="mt-3 text-2xl font-bold text-balance sm:text-4xl">
               Missão, Visão e Valores
             </h2>
           </Reveal>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:mt-12 sm:gap-6 lg:grid-cols-3">
             {values.map((value, index) => (
               <Reveal key={value.title} delay={index * 100} as="article">
-                <div className="card h-full p-7">
+                <div className="card h-full p-5 sm:p-7">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
                     <value.Icon className="h-6 w-6" />
                   </span>
@@ -188,11 +191,11 @@ export default async function SobrePage() {
       </section>
 
       {/* Equipe e certificações */}
-      <section className="bg-surface py-20 lg:py-28">
-        <div className="container-fv grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+      <section className="bg-surface py-12 sm:py-20 lg:py-28">
+        <div className="container-fv grid gap-8 sm:gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <Reveal>
             <span className="eyebrow">Equipe & certificações</span>
-            <h2 className="mt-3 text-3xl font-bold text-balance sm:text-4xl">
+            <h2 className="mt-3 text-2xl font-bold text-balance sm:text-4xl">
               Time multidisciplinar, responsabilidade técnica garantida
             </h2>
             <p className="mt-5 text-base leading-relaxed">
@@ -204,7 +207,7 @@ export default async function SobrePage() {
           </Reveal>
 
           <Reveal delay={120}>
-            <ul className="card grid gap-3 p-7">
+            <ul className="card grid gap-3 p-5 sm:p-7">
               {credentials.map((item) => (
                 <li key={item} className="flex gap-3 text-sm text-ink">
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600">
@@ -230,13 +233,13 @@ export default async function SobrePage() {
       <EquipeSection />
 
       {/* CTA final */}
-      <section className="bg-white pb-20 lg:pb-28">
+      <section className="bg-white pb-12 sm:pb-20 lg:pb-28">
         <div className="container-fv">
           <Reveal>
             <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 to-navy px-7 py-12 text-center text-white sm:px-12">
               <div className="grid-pattern absolute inset-0 opacity-40" />
               <div className="relative mx-auto max-w-2xl">
-                <h2 className="text-3xl font-bold text-white text-balance sm:text-4xl">
+                <h2 className="text-2xl font-bold text-white text-balance sm:text-4xl">
                   Pronto para elevar o padrão de segurança da sua operação?
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-white/85">

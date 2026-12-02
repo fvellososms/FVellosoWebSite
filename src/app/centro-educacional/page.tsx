@@ -2,6 +2,18 @@ import Link from "next/link";
 import { ArrowRightIcon, ShieldIcon, HeartPulseIcon, HelmetIcon, SearchCheckIcon } from "@/components/icons";
 import Reveal from "@/components/Reveal";
 
+// Categorias sem página aparecem como "Em breve". Hoje todas estão prontas.
+const paginasProntas = new Set([
+  "/nrs",
+  "/centro-educacional/seguranca",
+  "/centro-educacional/saude",
+  "/centro-educacional/prevencao",
+  "/centro-educacional/riscos",
+  "/centro-educacional/epis",
+  "/centro-educacional/gestao",
+  "/centro-educacional/legislacao",
+]);
+
 const categories = [
   {
     title: "Normas Regulamentadoras",
@@ -81,7 +93,7 @@ export default function CentroInformacoesPage() {
                 <input 
                   type="text" 
                   placeholder="Pesquise por uma NR, tema ou assunto..." 
-                  className="field w-full py-3 pl-5 pr-28 text-sm text-navy shadow-xl focus:ring-brand-500"
+                  className="field w-full py-3 pl-5 pr-28 text-base sm:text-sm text-navy shadow-xl focus:ring-brand-500"
                 />
                 <button className="absolute right-1.5 btn btn-primary h-9 px-4 text-xs sm:text-sm">
                   Pesquisar
@@ -96,7 +108,7 @@ export default function CentroInformacoesPage() {
         </div>
       </section>
 
-      <section className="bg-surface pt-10 pb-20 lg:pt-14 lg:pb-28">
+      <section className="bg-surface pt-10 pb-12 sm:pb-20 lg:pt-14 lg:pb-28">
         <div className="container-fv">
           <Reveal className="mb-8 sm:mb-12 text-center max-w-2xl mx-auto">
             <span className="eyebrow">Áreas de Conhecimento</span>
@@ -108,31 +120,51 @@ export default function CentroInformacoesPage() {
             </p>
           </Reveal>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {categories.map((cat, idx) => (
-              <Reveal key={cat.title} delay={idx * 80} as="article">
-                <Link href={cat.href} className="card group h-full p-8 transition-all hover:-translate-y-2 hover:shadow-card flex flex-col">
-                  <div className={`flex h-14 w-14 items-center justify-center rounded-2xl ${cat.color} mb-6 transition-transform group-hover:scale-110`}>
-                    <cat.icon className="h-7 w-7" />
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+            {categories.map((cat, idx) => {
+              const disponivel = paginasProntas.has(cat.href);
+              const corpo = (
+                <>
+                  <div className="flex items-center gap-4 sm:block">
+                    <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:mb-6 sm:h-14 sm:w-14 ${cat.color} transition-transform group-hover:scale-110`}>
+                      <cat.icon className="h-6 w-6 sm:h-7 sm:w-7" />
+                    </div>
+                    <h3 className="text-lg font-bold transition-colors group-hover:text-brand-600 sm:mb-3 sm:text-xl">
+                      {cat.title}
+                    </h3>
                   </div>
-                  <h3 className="text-xl font-bold mb-3 group-hover:text-brand-600 transition-colors">
-                    {cat.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-ink mb-8 flex-grow">
+                  <p className="mt-3 flex-grow text-sm leading-relaxed text-ink sm:mt-0 sm:mb-8">
                     {cat.description}
                   </p>
-                  <Link href={cat.href} className="inline-flex items-center gap-2 text-sm font-bold text-brand-600 group-hover:gap-3 transition-all">
-                    Acessar conteúdo
-                    <ArrowRightIcon className="h-4 w-4" />
-                  </Link>
-                </Link>
-              </Reveal>
-            ))}
+                  {disponivel ? (
+                    <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand-600 transition-all group-hover:gap-3 sm:mt-0">
+                      Acessar conteúdo
+                      <ArrowRightIcon className="h-4 w-4" />
+                    </span>
+                  ) : (
+                    <span className="mt-4 inline-block self-start rounded-full bg-brand-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-600 sm:mt-0">
+                      Em breve
+                    </span>
+                  )}
+                </>
+              );
+              return (
+                <Reveal key={cat.title} delay={idx * 80} as="article">
+                  {disponivel ? (
+                    <Link href={cat.href} className="card group flex h-full flex-col p-5 transition-all hover:-translate-y-2 hover:shadow-card sm:p-8">
+                      {corpo}
+                    </Link>
+                  ) : (
+                    <div className="card flex h-full flex-col p-5 opacity-70 sm:p-8">{corpo}</div>
+                  )}
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <section className="bg-white py-20 lg:py-28 border-t border-brand-100">
+      <section className="bg-white py-12 sm:py-20 lg:py-28 border-t border-brand-100">
         <div className="container-fv">
           <Reveal>
             <div className="relative overflow-hidden rounded-3xl bg-navy p-8 sm:p-16 text-center text-white">
@@ -149,7 +181,7 @@ export default function CentroInformacoesPage() {
                     Solicitar Consultoria Técnica
                     <ArrowRightIcon className="h-4 w-4" />
                   </Link>
-                  <Link href="/contato" className="btn btn-ghost-light">
+                  <Link href="/#contato" className="btn btn-ghost-light">
                     Falar com Especialista
                   </Link>
                 </div>

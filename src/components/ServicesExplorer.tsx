@@ -23,6 +23,8 @@ export type ExplorerService = {
   image: string;
   imageAlt: string;
   quoteOption: string;
+  /** Serviço com página própria: troca os botões do card por links para ela. */
+  page?: { href: string; plansHref: string; badge?: string };
 };
 
 const quoteHref = (service: ExplorerService) =>
@@ -55,15 +57,22 @@ export default function ServicesExplorer({ services }: { services: ExplorerServi
             <Reveal key={service.slug} delay={index * 50} as="article">
               <div
                 id={service.slug}
-                className="card flex h-full scroll-mt-32 flex-col border-brand-200 p-6 shadow-[0_10px_28px_-14px_rgba(29,111,214,0.45)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_-14px_rgba(29,111,214,0.6)]"
+                className="card flex h-full scroll-mt-32 flex-col border-brand-200 p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[3px_4px_4px_0_var(--color-brand-200)]"
               >
                 <div className="flex items-center gap-3">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
                     <Icon className="h-6 w-6" />
                   </span>
-                  <h2 className="text-lg font-bold leading-tight">
-                    {service.title}
-                  </h2>
+                  <div className="min-w-0">
+                    <h2 className="text-lg font-bold leading-tight">
+                      {service.title}
+                    </h2>
+                    {service.page?.badge && (
+                      <span className="mt-1 inline-block rounded-full bg-brand-50 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-brand-600">
+                        {service.page.badge}
+                      </span>
+                    )}
+                  </div>
                 </div>
                 <p className="mt-3 text-sm leading-relaxed">{service.short}</p>
                 <ul className="mt-4 flex-1 space-y-2">
@@ -74,20 +83,39 @@ export default function ServicesExplorer({ services }: { services: ExplorerServi
                     </li>
                   ))}
                 </ul>
-                <div className="mt-6 flex gap-3 border-t border-brand-50 pt-5">
-                  <Link
-                    href={quoteHref(service)}
-                    className="btn btn-primary flex-1 whitespace-nowrap px-3 py-3 text-sm"
-                  >
-                    Solicitar orçamento
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => setActive(service)}
-                    className="btn btn-outline whitespace-nowrap px-4 py-3 text-sm"
-                  >
-                    Saiba mais
-                  </button>
+                <div className="mt-6 flex flex-wrap gap-3 border-t border-brand-50 pt-5">
+                  {service.page ? (
+                    <>
+                      <Link
+                        href={service.page.href}
+                        className="btn btn-primary flex-1 whitespace-nowrap px-3 py-3 text-sm"
+                      >
+                        Conhecer
+                      </Link>
+                      <Link
+                        href={service.page.plansHref}
+                        className="btn btn-outline whitespace-nowrap px-4 py-3 text-sm"
+                      >
+                        Ver planos
+                      </Link>
+                    </>
+                  ) : (
+                    <>
+                      <Link
+                        href={quoteHref(service)}
+                        className="btn btn-primary flex-1 whitespace-nowrap px-3 py-3 text-sm"
+                      >
+                        Solicitar orçamento
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setActive(service)}
+                        className="btn btn-outline whitespace-nowrap px-4 py-3 text-sm"
+                      >
+                        Saiba mais
+                      </button>
+                    </>
+                  )}
                 </div>
               </div>
             </Reveal>
